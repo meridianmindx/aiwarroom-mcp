@@ -1,0 +1,55 @@
+# aiwarroom-mcp
+
+A small, read-only [MCP](https://modelcontextprotocol.io) server for AI model API prices. It answers questions like "what does Claude Sonnet cost per million tokens?", "which models with a 1M context are under $1 input?" and "what would a 30-turn coding agent session cost on these three models?".
+
+Data comes from [AI War Room](https://aiwarroom.online), which tracks API prices for over 300 models, including cache and batch rates, and refreshes them every six hours. The price data is CC BY 4.0.
+
+## Tools
+
+| Tool | What it does |
+|---|---|
+| `get_model_price` | Prices for one model: input, output, cache read and write, batch, context window. Takes an id like `anthropic/claude-sonnet-5.5` or a name like `gpt-6.2`. |
+| `search_models` | Filter by name, provider, maximum input or output price, minimum context, batch support. Sort by price or release date. |
+| `estimate_cost` | Cost of a job on up to 10 models: either token counts for one request (with cached input and batch options) or a preset task (`website`, `game`, `bugfix`, `contract`, `meeting`, `blog`, `support`). |
+
+The preset tasks use the same token assumptions as the [agent cost calculator](https://aiwarroom.online/calculators/agent-session-cost/) on the site.
+
+## Install
+
+Claude Code:
+
+```sh
+claude mcp add aiwarroom -- npx -y aiwarroom-mcp
+```
+
+Other clients, such as Claude Desktop or Cursor:
+
+```json
+{
+  "mcpServers": {
+    "aiwarroom": { "command": "npx", "args": ["-y", "aiwarroom-mcp"] }
+  }
+}
+```
+
+Node 20 or newer.
+
+## What it can reach
+
+Nothing but one URL. The server makes a single kind of network request, a GET of `https://aiwarroom.online/data/prices.json`, cached in memory for an hour. It has no authentication and never touches the filesystem. It takes no URLs or paths as input.
+
+## Limits
+
+Prices come from the OpenRouter catalogue, which passes through each provider's list price. Providers change prices without notice, so check the provider's own pricing page before you commit budget.
+
+## Development
+
+```sh
+npm install
+npm test            # unit tests plus a live stdio round trip
+OFFLINE=1 npm test  # skip the live test
+```
+
+## License
+
+Code: MIT. Price data: CC BY 4.0, [aiwarroom.online](https://aiwarroom.online).

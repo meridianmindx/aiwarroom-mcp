@@ -1,0 +1,49 @@
+{
+  "name": "aiwarroom-mcp",
+  "version": "0.1.0",
+  "description": "Read-only MCP server for AI model API prices: price lookup, model search and task cost estimates from aiwarroom.online",
+  "type": "module",
+  "main": "index.js",
+  "bin": {
+    "aiwarroom-mcp": "bin.js"
+  },
+  "files": [
+    "index.js",
+    "bin.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "llm",
+    "pricing",
+    "ai",
+    "tokens",
+    "cost"
+  ],
+  "homepage": "https://aiwarroom.online",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/meridianmindx/aiwarroom-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/meridianmindx/aiwarroom-mcp/issues"
+  },
+  "mcpName": "io.github.meridianmindx/aiwarroom-mcp",
+  "license": "MIT",
+  "author": "AI War Room <contact@aiwarroom.online>",
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.5.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.5.0"
+  }
+}

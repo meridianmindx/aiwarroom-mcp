@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.meridianmindx/aiwarroom-mcp",
+  "title": "AI War Room prices",
+  "description": "Read-only AI model API prices: price lookup, model search and task cost estimates for 300+ models.",
+  "repository": { "url": "https://github.com/meridianmindx/aiwarroom-mcp", "source": "github" },
+  "websiteUrl": "https://aiwarroom.online",
+  "version": "0.1.0",
+  "packages": [
+    { "registryType": "npm", "identifier": "aiwarroom-mcp", "version": "0.1.0", "transport": { "type": "stdio" } }
+  ]
+}
