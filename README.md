@@ -53,3 +53,17 @@ OFFLINE=1 npm test  # skip the live test
 ## License
 
 Code: MIT. Price data: CC BY 4.0, [aiwarroom.online](https://aiwarroom.online).
+
+## Privacy policy
+
+The server reads one public file, https://aiwarroom.online/data/prices.json, and nothing else. It sends no data about you or your prompts, keeps no logs, needs no account or API key, and does not touch your files. The request to aiwarroom.online carries only a standard User-Agent header. Full policy: https://aiwarroom.online/privacy/
+
+## Claude Code plugin
+
+This repo is also a Claude Code plugin. It bundles the MCP server and a short skill that tells Claude when to use it:
+
+```
+/plugin install aiwarroom --marketplace meridianmindx/aiwarroom-mcp
+```
+
+Or add the server directly: `claude mcp add aiwarroom -- npx -y aiwarroom-mcp`.

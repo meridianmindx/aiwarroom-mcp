@@ -1,0 +1,10 @@
+{
+  "name": "aiwarroom",
+  "version": "0.1.0",
+  "description": "Live AI model API prices and task cost estimates for 300+ models, from aiwarroom.online. Read-only, no API key.",
+  "author": { "name": "AI War Room", "email": "contact@aiwarroom.online", "url": "https://aiwarroom.online" },
+  "homepage": "https://aiwarroom.online",
+  "repository": "https://github.com/meridianmindx/aiwarroom-mcp",
+  "license": "MIT",
+  "keywords": ["llm", "pricing", "api", "cost", "mcp"]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "aiwarroom",
+  "owner": {
+    "name": "AI War Room",
+    "email": "contact@aiwarroom.online"
+  },
+  "plugins": [
+    {
+      "name": "aiwarroom",
+      "source": "./",
+      "description": "Live AI model API prices and task cost estimates for 300+ models. Read-only, no API key."
+    }
+  ],
+  "metadata": {
+    "description": "AI War Room tools for Claude Code: live AI model prices and cost estimates."
+  }
+}

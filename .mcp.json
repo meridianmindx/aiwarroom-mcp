@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "aiwarroom": { "command": "npx", "args": ["-y", "aiwarroom-mcp@0.1.0"] }
+  }
+}
