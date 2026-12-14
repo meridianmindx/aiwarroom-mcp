@@ -50,6 +50,12 @@ npm test            # unit tests plus a live stdio round trip
 OFFLINE=1 npm test  # skip the live test
 ```
 
+## Glama listing
+
+[![meridianmindx/aiwarroom-mcp MCP server](https://glama.ai/mcp/servers/meridianmindx/aiwarroom-mcp/badges/score.svg)](https://glama.ai/mcp/servers/meridianmindx/aiwarroom-mcp)
+
+The server is listed on [Glama](https://glama.ai/mcp/servers/meridianmindx/aiwarroom-mcp). There you can browse its tools, check its quality score and try it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing.
+
 ## License
 
 Code: MIT. Price data: CC BY 4.0, [aiwarroom.online](https://aiwarroom.online).
