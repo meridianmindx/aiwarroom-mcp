@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Client } from '@modelcontextprotocol/client';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
-import { agentCost, requestCost, findModel, TASKS } from './index.js';
+import { agentCost, requestCost, findModel, suggest, TASKS } from './index.js';
 
 const m = { id: 'x/model-a', name: 'Model A', in: 2, out: 10, cr: 0.2, cw: 2.5, bin: 1, bout: 5, created: 2 };
 
@@ -41,4 +41,18 @@ test('stdio server answers all three tools with live data', { skip: process.env.
     const bad = await client.callTool({ name: 'estimate_cost', arguments: { models: ['x'] } });
     assert.equal(bad.isError, true);
     await client.close();
+});
+
+test('findModel prefers whole-word matches and ignores short substrings', () => {
+    const ms = [
+        { id: 'nvidia/nemotron-3-nano', name: 'Nemotron 3 Nano', created: 9 },
+        { id: 'openai/gpt-4o', name: 'GPT-4o', created: 5 },
+        { id: 'openai/gpt-4o-mini', name: 'GPT-4o mini', created: 6 },
+        { id: 'anthropic/claude-sonnet-5.5', name: 'Claude Sonnet 5.5', created: 8 }
+    ];
+    assert.equal(findModel(ms, 'gpt-4o').model.id, 'openai/gpt-4o');
+    assert.equal(findModel(ms, 'o3').model, null);
+    assert.equal(findModel(ms, 'sonnet 5.5').model.id, 'anthropic/claude-sonnet-5.5');
+    assert.equal(findModel(ms, 'claude-3-5-sonnet').model, null);
+    assert.equal(suggest(ms, 'claude-3-5-sonnet')[0].id, 'anthropic/claude-sonnet-5.5');
 });

@@ -5,7 +5,7 @@ import * as z from 'zod/v4';
 
 const PRICES_URL = 'https://aiwarroom.online/data/prices.json';
 const CACHE_MS = 60 * 60 * 1000;
-const VERSION = '0.1.0';
+const VERSION = '0.1.1';
 
 // Preset tasks, the same token assumptions as the calculators on aiwarroom.online.
 // S: system/context tokens, u: new input per turn, o: output per turn, r: reasoning per turn, N: turns.
@@ -38,10 +38,33 @@ export function findModel(models, query) {
     const exact = models.find(m => m.id.toLowerCase() === q);
     if (exact) return { model: exact, others: [] };
     const nq = norm(q);
-    const hits = models.filter(m => norm(m.id).includes(nq) || norm(m.name).includes(nq));
-    hits.sort((a, b) => b.created - a.created);
-    const byName = hits.find(m => norm(m.name) === nq);
-    return { model: byName ?? hits[0] ?? null, others: hits.filter(m => m !== (byName ?? hits[0])).slice(0, 5) };
+    const words = q.split(/[^a-z0-9.]+/).filter(Boolean);
+    const slug = m => m.id.toLowerCase().split('/').pop();
+    const tokens = m => `${m.id} ${m.name}`.toLowerCase().split(/[^a-z0-9.]+/).filter(Boolean);
+    // Rank: same slug or name, every query word is a whole word, the slug starts with the query, then a plain substring.
+    const rank = m => {
+        if (slug(m) === q || norm(slug(m)) === nq || norm(m.name) === nq) return 0;
+        const t = tokens(m);
+        if (words.length && words.every(w => t.includes(w))) return 1;
+        if (norm(slug(m)).startsWith(nq)) return 2;
+        if (words.length && words.every(w => t.some(x => x.startsWith(w)))) return 3;
+        if (nq.length >= 4 && (norm(m.id).includes(nq) || norm(m.name).includes(nq))) return 4;
+        return 9;
+    };
+    const hits = models.map(m => [rank(m), m]).filter(([r]) => r < 9)
+        .sort((a, b) => a[0] - b[0] || b[1].created - a[1].created).map(([, m]) => m);
+    return { model: hits[0] ?? null, others: hits.slice(1, 6) };
+}
+
+// Closest models when nothing matches, by shared words with the query.
+export function suggest(models, query, n = 5) {
+    const words = query.toLowerCase().split(/[^a-z0-9.]+/).filter(w => w.length > 1);
+    const score = m => {
+        const t = `${m.id} ${m.name}`.toLowerCase();
+        return words.reduce((s, w) => s + (t.includes(w) ? w.length : 0), 0);
+    };
+    return models.map(m => [score(m), m]).filter(([s]) => s > 0)
+        .sort((a, b) => b[0] - a[0] || b[1].created - a[1].created).slice(0, n).map(([, m]) => m);
 }
 
 // Same maths as aiwarroom.online's agent cost calculator (with prompt caching when priced).
@@ -99,7 +122,12 @@ export function createServer() {
         async ({ model }) => {
             const d = await prices();
             const { model: m, others } = findModel(d.models, model);
-            if (!m) return text(`No model matches "${model}". Try search_models.`, { isError: true });
+            if (!m) {
+                const close = suggest(d.models, model);
+                return text(close.length
+                    ? `No model matches "${model}". It may be retired or renamed. Closest current models:\n${close.map(c => `- ${c.name} (${c.id}): input ${per(c.in)}, output ${per(c.out)} per 1M tokens`).join('\n')}${footer(d)}`
+                    : `No model matches "${model}". Try search_models with a provider such as anthropic, openai or google.${footer(d)}`);
+            }
             const also = others.length ? `\n\nOther matches: ${others.map(x => x.id).join(', ')}` : '';
             return text(describe(m) + also + footer(d), { structuredContent: { model: m, updated: d.updated } });
         }

@@ -5,8 +5,8 @@
   "description": "Read-only AI model API prices: price lookup, model search and task cost estimates for 300+ models.",
   "repository": { "url": "https://github.com/meridianmindx/aiwarroom-mcp", "source": "github" },
   "websiteUrl": "https://aiwarroom.online",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "packages": [
-    { "registryType": "npm", "identifier": "aiwarroom-mcp", "version": "0.1.0", "transport": { "type": "stdio" } }
+    { "registryType": "npm", "identifier": "aiwarroom-mcp", "version": "0.1.1", "transport": { "type": "stdio" } }
   ]
 }

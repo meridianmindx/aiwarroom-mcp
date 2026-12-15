@@ -1,6 +1,6 @@
 {
   "name": "aiwarroom-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read-only MCP server for AI model API prices: price lookup, model search and task cost estimates from aiwarroom.online",
   "type": "module",
   "main": "index.js",
