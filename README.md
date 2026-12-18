@@ -1,5 +1,7 @@
 # aiwarroom-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-meridianmindx-aiwarroom-mcp-e1fb94f3/badge.svg)](https://www.tensorblock.co/mcp/servers/github-meridianmindx-aiwarroom-mcp-e1fb94f3)
+
 A small, read-only [MCP](https://modelcontextprotocol.io) server for AI model API prices. It answers questions like "what does Claude Sonnet cost per million tokens?", "which models with a 1M context are under $1 input?" and "what would a 30-turn coding agent session cost on these three models?".
 
 Data comes from [AI War Room](https://aiwarroom.online), which tracks API prices for over 300 models, including cache and batch rates, and refreshes them every six hours. The price data is CC BY 4.0.
