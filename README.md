@@ -38,6 +38,16 @@ Node 20 or newer.
 
 Nothing but one URL. The server makes a single kind of network request, a GET of `https://aiwarroom.online/data/prices.json`, cached in memory for an hour. It has no authentication and never touches the filesystem. It takes no URLs or paths as input.
 
+## Prices this server does not cover
+
+It returns one list price per model. Three things can change what you pay, and the site shows each:
+
+- [Time of day](https://aiwarroom.online/off-peak-pricing/). Some models cost about half at certain hours.
+- [Prompt length](https://aiwarroom.online/long-context-pricing/). Many models charge more above a token limit.
+- [The host](https://aiwarroom.online/host-prices/). Companies charge different prices for the same open-weight model.
+
+Every price change since December 2026 is in [ai-api-price-history](https://github.com/meridianmindx/ai-api-price-history) as CSV.
+
 ## Limits
 
 Prices come from the OpenRouter catalogue, which passes through each provider's list price. Providers change prices without notice, so check the provider's own pricing page before you commit budget.
